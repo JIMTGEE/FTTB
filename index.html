@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>FTTB | Football To The Best</title>
+<meta name="description" content="FTTB – Football To The Best: live football scores, news, stories, player profiles, quizzes and games. Free, fast and mobile-first.">
+<meta name="keywords" content="football news, live football scores, football quiz, football games, football stories, penalty shootout, football stars">
+<link rel="canonical" href="https://fttb-zuag.onrender.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FTTB"><meta property="og:title" content="FTTB | Football To The Best"><meta property="og:description" content="Live scores, news, stories, quizzes and games for football fans."><meta property="og:url" content="https://fttb-zuag.onrender.com/"><meta property="og:image" content="https://fttb-zuag.onrender.com/assets/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FTTB – Football To The Best","url":"https://fttb-zuag.onrender.com/","description":"Live football scores, news, stories, quizzes and games."}</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+  <a class="logo" href="#home">FTTB<span>.COM</span></a>
+  <nav class="topnav" id="topnav" aria-label="Main"></nav>
+  <button class="installBtn" hidden>📲 Install</button>
+</header>
+<aside class="drawer" id="drawer" aria-label="All pages"></aside>
+<div id="scrim"></div>
+<nav class="bottomnav" id="bottomnav" aria-label="Quick navigation"></nav>
+<main id="main" tabindex="-1">
+<section class="page" id="home" data-desc="Live football scores, news, stories, stars and games in one fast app." data-label="Home" data-icon="🏠">
+  <div class="hero" id="hero">
+    <div class="hero-in">
+      <p class="kicker">⚽ Your football hub</p>
+      <h1>Football <span>To The Best</span></h1>
+      <p class="lead">Live scores, breaking news, stories, stars and games, all in one fast app.</p>
+      <div class="row"><a class="btn" href="#live">⚽ Live scores</a><a class="btn alt" href="#games">🎮 Play now</a></div>
+      <a class="breaking" id="heroNews" href="#news"><b>🔥 BREAKING</b><span>Loading the latest headline…</span></a>
+    </div>
+    <div class="card" id="featured"><p class="meta">⚽ Featured match</p><p class="muted">Loading…</p></div>
+    <a class="hero-cap" id="heroCap" href="#" target="_blank" rel="noopener" hidden></a>
+  </div>
+  <div class="sec"><h2>Live scores</h2><a href="#live">All scores →</a></div>
+  <p class="muted center" id="homeScoresNote"></p>
+  <div class="mgrid" id="homeScores"><div class="empty">Loading scores…</div></div>
+  <div class="sec"><h2>Trending news</h2><a href="#news">More news →</a></div>
+  <div class="grid" id="homeNews"><p class="muted">Loading news…</p></div>
+  <div class="sec"><h2>Top football stars</h2><a href="#stars">All stars →</a></div>
+  <div class="strip" id="homeStars"><p class="muted">Loading stars…</p></div>
+  <div class="sec"><h2>Quick games</h2><a href="#games">All games →</a></div>
+  <div class="grid"><a class="card tile" href="#penalty"><span class="ico">⚽</span><h3>Penalty shootout</h3><p>Aim, set your power and beat the CPU.</p><span class="meta" data-best="best-pk"></span></a><a class="card tile" href="#keeper"><span class="ico">🧤</span><h3>Goalkeeper challenge</h3><p>Drag to save shots that get faster and faster.</p><span class="meta" data-best="best-keeper"></span></a><a class="card tile" href="#guess"><span class="ico">🕵️</span><h3>Guess the footballer</h3><p>A blurred photo and clues. Name the player.</p><span class="meta" data-best="best-guess"></span></a><a class="card tile" href="#quiz"><span class="ico">🧠</span><h3>Football trivia</h3><p>113 questions across 11 categories.</p><span class="meta" data-best="best-quiz"></span></a></div>
+  <div class="sec"><h2>Football stories</h2><a href="#stories">More stories →</a></div>
+  <div class="grid" id="homeStories"><p class="muted">Loading stories…</p></div>
+  <div class="appbox"><div><h2>📲 Get the FTTB app</h2><p>Install FTTB on your phone with no app store, or scan a QR code to share it.</p><p class="muted iosHint" hidden>On iPhone: tap Share, then Add to Home Screen.</p></div><div class="row"><button class="installBtn" hidden>Install app</button><a class="btn alt" href="#qr">📱 QR code</a></div></div>
+</section>
+<section class="page" id="live" data-desc="Live football scores, results and upcoming fixtures from the Champions League, Premier League, La Liga and more." data-label="Scores & fixtures" data-icon="⚽">
+  <h1>Live scores &amp; fixtures</h1>
+  <div class="tools" id="viewChips" role="group" aria-label="View"></div>
+  <div class="tools" id="lgChips" role="group" aria-label="League"></div>
+  <div class="panel" id="scores" aria-live="polite"><p class="muted">Loading matches…</p></div>
+  <p class="muted" id="scoreNote"></p>
+</section>
+<section class="page" id="news" data-desc="Latest football news and trending stories." data-label="News" data-icon="📰"><h1>Football news</h1><div class="grid" id="newsGrid"></div><p class="muted">Headlines from ESPN’s public feeds, refreshed every 5 minutes.</p></section>
+<section class="page" id="games" data-desc="Free football games: penalty shootout, goalkeeper challenge, guess the footballer and trivia." data-label="Games" data-icon="🎮"><h1>Football games</h1><div class="grid" id="hub"><a class="card tile" href="#penalty"><span class="ico">⚽</span><h3>Penalty shootout</h3><p>Aim, set your power and beat the CPU.</p><span class="meta" data-best="best-pk"></span></a><a class="card tile" href="#keeper"><span class="ico">🧤</span><h3>Goalkeeper challenge</h3><p>Drag to save shots that get faster and faster.</p><span class="meta" data-best="best-keeper"></span></a><a class="card tile" href="#guess"><span class="ico">🕵️</span><h3>Guess the footballer</h3><p>A blurred photo and clues. Name the player.</p><span class="meta" data-best="best-guess"></span></a><a class="card tile" href="#quiz"><span class="ico">🧠</span><h3>Football trivia</h3><p>113 questions across 11 categories.</p><span class="meta" data-best="best-quiz"></span></a><div class="card tile soon"><span class="ico">🎯</span><h3>Free Kick Master</h3><p>Curve it round the wall.</p><span class="meta">Coming soon</span></div><div class="card tile soon"><span class="ico">🥅</span><h3>Crossbar Challenge</h3><p>Hit the targets.</p><span class="meta">Coming soon</span></div><div class="card tile soon"><span class="ico">🔮</span><h3>Match Prediction</h3><p>Call the scores.</p><span class="meta">Coming soon</span></div><div class="card tile soon"><span class="ico">📋</span><h3>Build Your Dream XI</h3><p>Pick your best eleven.</p><span class="meta">Coming soon</span></div><a class="card tile" href="#videogames"><span class="ico">🎮</span><h3>Console &amp; mobile games</h3><p>EA FC, eFootball, Football Manager and more.</p></a></div></section>
+<section class="page" id="penalty" data-desc="Play a football penalty shootout against the CPU with team kits and difficulty levels." data-group="games" data-label="Penalty game" data-icon="🎮">
+  <h1>Penalty shootout</h1>
+  <div class="pk-setup">
+    <div><b>Your team</b><div class="tools" id="pkTeam" role="group" aria-label="Choose your team"></div></div>
+    <div><b>Difficulty</b><div class="tools" id="pkLvl" role="group" aria-label="Difficulty"></div><p class="muted" id="pkInfo"></p></div>
+  </div>
+  <canvas id="pitch" width="600" height="450" aria-label="Penalty shootout pitch. Use the buttons under the pitch or the keyboard."></canvas>
+  <div class="pk-act" id="pkAct">
+    <button data-d="0">◀ Left</button><button data-d="1">▼ Middle</button><button data-d="2">Right ▶</button>
+    <button class="big" id="pStart">Start shootout</button>
+  </div>
+  <p id="shotMsg" role="status" aria-live="polite" style="text-align:center;font-size:20px;font-weight:700">Pick your team and level, then press Start.</p>
+  <p class="muted" style="text-align:center">Aim: move the mouse (or drag on a phone), or use the Left, Middle and Right buttons. Lock, then stop the bar in the green zone. Too weak is saved, too hard goes over. On their kick, tap a side to dive. Shootouts won: <b id="pBest">0</b></p>
+</section>
+<section class="page" id="keeper" data-desc="Save penalties in the goalkeeper challenge. Drag to move and beat your best score." data-group="games" data-label="Goalkeeper challenge" data-icon="🧤"><h1>Goalkeeper challenge</h1><canvas id="kcv" width="360" height="480" aria-label="Goalkeeper challenge. Drag to move the keeper."></canvas><p id="kMsg" role="status" class="center">Tap the pitch to start. Drag left and right to save every shot.</p></section>
+<section class="page" id="guess" data-desc="Guess the footballer from a blurred photo and clues." data-group="games" data-label="Guess the footballer" data-icon="🕵️"><h1>Guess the footballer</h1><div class="panel" id="gBox"></div></section>
+<section class="page" id="quiz" data-desc="Football trivia across history, players, clubs, the World Cup, Africa and culture." data-group="games" data-label="Quiz" data-icon="🧠">
+  <h1>Football quiz</h1>
+  <div class="tools" id="quizCats" role="group" aria-label="Quiz category"></div>
+  <div class="panel" id="quizPanel">
+    <p>Question <b id="qNum">1</b> of <span id="qTotal">20</span> · Score <b id="qScore">0</b> · Best <b id="qBest">0</b></p>
+    <div class="bar"><i id="bar"></i></div>
+    <h2 id="question">Loading…</h2>
+    <div id="qOpts"></div>
+    <p id="qFeed" role="status" aria-live="polite" style="font-weight:700;min-height:26px"></p>
+    <button id="qNext" hidden>Next question</button>
+  </div>
+  <div id="result" hidden>
+    <h2 id="rTitle">🎉 Full time!</h2>
+    <p id="rScore" style="font-size:20px"></p>
+    <div id="rMissed"></div>
+    <button id="qAgain">Play another round</button>
+  </div>
+</section>
+<section class="page" id="videogames" data-desc="Football video games for console, PC and mobile." data-group="games" data-label="Console & mobile games" data-icon="🕹">
+  <h1>Football games</h1>
+  <div class="tools" id="gameChips" role="group" aria-label="Filter games by platform"></div>
+  <div class="grid" id="gameGrid"></div>
+  <p class="muted">These link to each game's official website. They are not embedded in FTTB.</p>
+</section>
+<section class="page" id="stars" data-desc="Football star profiles with photos and full stories." data-label="Super stars" data-icon="⭐">
+  <h1>Football stars</h1>
+  <p class="muted">Current stars, all-time legends, African and Ghanaian heroes and the women’s game. Search any player to find more.</p>
+  <div class="tools" id="starGroups" role="group" aria-label="Player groups"></div>
+  <div class="tools"><input id="starSearch" type="search" placeholder="Filter, or type any player and press Enter" aria-label="Search players" style="min-width:260px"><button class="chip" id="favOnly" aria-pressed="false">♥ Favourites</button><span class="muted" id="starCount"></span></div>
+  <p class="muted" id="starNote" role="status"></p>
+  <div class="grid" id="starGrid"><p class="muted">Loading players…</p></div>
+  <p class="muted">Photos and bios load live from Wikipedia. No list can hold every great, so use the search to find anyone else.</p>
+</section>
+<section class="page" id="stories" data-desc="Read football stories and search any football topic." data-label="Stories" data-icon="📖"><h1>Football stories</h1><form class="tools" id="storyForm"><input id="storyQ" type="search" placeholder="Search any football topic, player or club" aria-label="Search stories" style="min-width:260px"><button>Search</button></form><div class="grid" id="storyGrid"></div></section>
+<section class="page" id="learn" data-desc="Learn football: history, rules, tactics, legends and rivalries." data-label="Learn football" data-icon="🎓"><h1>Learn football</h1><p class="muted">History, rules, tactics and rivalries. Every lesson opens as a full article you can read here.</p><div class="tools" id="learnTabs" role="group" aria-label="Topics"></div><div class="grid" id="learnGrid"></div></section>
+<section class="page" id="music" data-desc="Football music and free full-length tracks." data-label="Music" data-icon="🎵"><h1>Football music</h1><div class="panel music">
+    <h2>🎵 FTTB music</h2>
+    <audio id="audio" controls preload="none"></audio>
+    <p class="muted" id="musicNote">Full-length free tracks from Audius. Pick a theme or search any song.</p>
+    <div class="tools" id="songChips" role="group" aria-label="Song themes" style="justify-content:center"></div>
+    <form class="tools" id="songForm" style="justify-content:center"><input id="songQ" type="search" placeholder="Search songs or artists" aria-label="Search songs" required><button>Search</button></form>
+    <ul id="songs"></ul>
+    <button class="alt" id="songMore" hidden>Load more songs</button>
+    <form class="tools" id="ytForm" style="justify-content:center"><input id="ytQ" placeholder="Paste a YouTube link to play a full song here" aria-label="YouTube link" style="flex:1;min-width:220px"><button>Play</button></form>
+    <div id="ytBox"></div>
+  </div></section>
+<section class="page" id="qr" data-desc="Get QR codes and share links for FTTB." data-label="QR access" data-icon="📱"><h1>Share FTTB with a QR code</h1><p class="muted">Pick a page, then download the code or share its link.</p><div class="tools" id="qrChips" role="group" aria-label="Page to link to"></div><div class="qrwrap" id="qrPrint"><div id="qrBox"></div><p id="qrUrl"></p></div><div class="tools" style="justify-content:center"><button id="dlPng">⬇ PNG</button><button class="alt" id="dlSvg">⬇ SVG</button><button class="alt" id="dlPdf">⬇ PDF</button></div><h2>Share</h2><div class="tools" id="shareRow"></div></section>
+<section class="page" id="profile" data-desc="Your saved scores and favourite players." data-label="My FTTB" data-icon="👤"><h1>My FTTB</h1><div class="grid" id="pfStats"></div><h2>Favourite players</h2><div class="tools" id="pfFavs"></div><div class="panel"><h3>Install FTTB</h3><p>Add FTTB to your home screen to use it like an app, even offline.</p><button class="installBtn" hidden>Install app</button><p class="muted iosHint" hidden>On iPhone: tap Share, then Add to Home Screen.</p></div><button class="alt" id="pfClear">Clear my saved data</button></section>
+<section class="page" id="about" data-desc="About FTTB, Football To The Best." data-label="About" data-icon="ℹ️"><h1>About FTTB</h1><p>FTTB (Football To The Best) is a free football hub with live scores, news, stories, player profiles, learning pages and games. It is a static site with no database and works offline once visited.</p><p class="muted">Scores and news come from ESPN’s public feeds, player and story content from Wikipedia, music from Audius.</p><div id="contactBox"><h2>Contact</h2><p id="contact"></p></div></section>
+</main>
+<dialog id="reader" aria-labelledby="rdTitle"><article>
+  <button class="alt" id="rdClose">✕ Close</button>
+  <h2 id="rdTitle"></h2><p class="muted" id="rdMeta"></p><div id="rdPic"></div><div id="rdBody"></div><p id="rdLink"></p>
+</article></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">FTTB needs JavaScript to show live football content.</p></noscript>
+<footer>© 2026 FTTB — Football To The Best.</footer>
+<script src="assets/js/core.js"></script>
+</body>
+</html>
