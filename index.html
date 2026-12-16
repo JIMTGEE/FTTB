@@ -34,7 +34,7 @@
       <p class="kicker">⚽ Your football hub</p>
       <h1>Football <span>To The Best</span></h1>
       <p class="lead">Live scores, breaking news, stories, stars and games, all in one fast app.</p>
-      <div class="row"><a class="btn" href="#live">⚽ Live scores</a><a class="btn alt" href="#games">🎮 Play now</a></div>
+      <div class="row"><a class="btn" href="#live">⚽ Live scores</a><a class="btn alt" href="#games">🎮 Play now</a><a class="btn alt" href="#watch">📺 Watch</a></div>
       <a class="breaking" id="heroNews" href="#news"><b>🔥 BREAKING</b><span>Loading the latest headline…</span></a>
     </div>
     <div class="card" id="featured"><p class="meta">⚽ Featured match</p><p class="muted">Loading…</p></div>
@@ -55,10 +55,24 @@
 </section>
 <section class="page" id="live" data-desc="Live football scores, results and upcoming fixtures from the Champions League, Premier League, La Liga and more." data-label="Scores & fixtures" data-icon="⚽">
   <h1>Live scores &amp; fixtures</h1>
+  <p><a class="btn alt" href="#watch">📺 Where to watch</a></p>
   <div class="tools" id="viewChips" role="group" aria-label="View"></div>
   <div class="tools" id="lgChips" role="group" aria-label="League"></div>
   <div class="panel" id="scores" aria-live="polite"><p class="muted">Loading matches…</p></div>
   <p class="muted" id="scoreNote"></p>
+</section>
+<section class="page" id="watch" data-desc="Where to watch live football: broadcasters for today's matches and a player for official streams." data-label="Watch live" data-icon="📺">
+  <h1>Watch live football</h1>
+  <p class="muted">FTTB only links to and embeds official or licensed broadcasts. Which matches are free depends on your country and the competition.</p>
+  <div class="sec"><h2>Matches today and where to watch</h2></div>
+  <div id="watchList"><div class="empty">Loading matches…</div></div>
+  <div class="sec"><h2>Official live streams</h2></div>
+  <div class="tools" id="streamChips" role="group" aria-label="Official streams"></div>
+  <div id="watchPlayer"></div>
+  <form class="tools" id="watchForm"><input id="watchQ" placeholder="Paste an official YouTube live link" aria-label="Official stream link" style="flex:1;min-width:220px"><button>Play</button></form>
+  <div class="sec"><h2>Official and free sources</h2></div>
+  <div class="grid" id="sourceGrid"></div>
+  <p class="muted">Availability changes by country and season. Check each broadcaster for current rights.</p>
 </section>
 <section class="page" id="news" data-desc="Latest football news and trending stories." data-label="News" data-icon="📰"><h1>Football news</h1><div class="grid" id="newsGrid"></div><p class="muted">Headlines from ESPN’s public feeds, refreshed every 5 minutes.</p></section>
 <section class="page" id="games" data-desc="Free football games: penalty shootout, goalkeeper challenge, guess the footballer and trivia." data-label="Games" data-icon="🎮"><h1>Football games</h1><div class="grid" id="hub"><a class="card tile" href="#penalty"><span class="ico">⚽</span><h3>Penalty shootout</h3><p>Aim, set your power and beat the CPU.</p><span class="meta" data-best="best-pk"></span></a><a class="card tile" href="#keeper"><span class="ico">🧤</span><h3>Goalkeeper challenge</h3><p>Drag to save shots that get faster and faster.</p><span class="meta" data-best="best-keeper"></span></a><a class="card tile" href="#guess"><span class="ico">🕵️</span><h3>Guess the footballer</h3><p>A blurred photo and clues. Name the player.</p><span class="meta" data-best="best-guess"></span></a><a class="card tile" href="#quiz"><span class="ico">🧠</span><h3>Football trivia</h3><p>113 questions across 11 categories.</p><span class="meta" data-best="best-quiz"></span></a><div class="card tile soon"><span class="ico">🎯</span><h3>Free Kick Master</h3><p>Curve it round the wall.</p><span class="meta">Coming soon</span></div><div class="card tile soon"><span class="ico">🥅</span><h3>Crossbar Challenge</h3><p>Hit the targets.</p><span class="meta">Coming soon</span></div><div class="card tile soon"><span class="ico">🔮</span><h3>Match Prediction</h3><p>Call the scores.</p><span class="meta">Coming soon</span></div><div class="card tile soon"><span class="ico">📋</span><h3>Build Your Dream XI</h3><p>Pick your best eleven.</p><span class="meta">Coming soon</span></div><a class="card tile" href="#videogames"><span class="ico">🎮</span><h3>Console &amp; mobile games</h3><p>EA FC, eFootball, Football Manager and more.</p></a></div></section>

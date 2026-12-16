@@ -1,0 +1,4 @@
+{
+ "_help": "Add official or licensed streams here. type: youtube-channel (shows the channel's live stream while it is live; id starts with UC) or youtube-video (a live or recorded video id).",
+ "streams": []
+}

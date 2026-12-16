@@ -7,7 +7,7 @@ async function fetchLeague(id,d){
  const r=await fetch(`${ESPN}${id}/scoreboard?limit=100&dates=${d}`);if(!r.ok)throw 0;
  const ev=(await r.json()).events||[];cache[k]={t:Date.now(),d:ev};return ev;
 }
-const norm=(e,l)=>{const c=e.competitions[0],[h,a]=['home','away'].map(s=>c.competitors.find(x=>x.homeAway===s)),t=x=>({n:x.team.displayName,s:x.score??'-',l:x.team.logo});return{id:e.id,lg:l,date:new Date(e.date),state:e.status.type.state,det:e.status.type.shortDetail,h:t(h),a:t(a)}};
+const norm=(e,l)=>{const c=e.competitions[0],[h,a]=['home','away'].map(s=>c.competitors.find(x=>x.homeAway===s)),t=x=>({n:x.team.displayName,s:x.score??'-',l:x.team.logo});return{id:e.id,lg:l,date:new Date(e.date),state:e.status.type.state,det:e.status.type.shortDetail,h:t(h),a:t(a),bc:[...new Set([...(c.broadcasts||[]).flatMap(b=>b.names||[]),...(c.geoBroadcasts||[]).map(b=>b.media&&b.media.shortName).filter(Boolean)])]}};
 async function getMatches(a,b,ids){ // a, b = day offsets from today
  const days=[];for(let i=a;i<=b;i++)days.push(loc(addDays(i)));
  const r=await Promise.allSettled(ids.flatMap(([n,id])=>days.map(d=>fetchLeague(id,d).then(ev=>ev.map(e=>norm(e,n))))));
@@ -16,7 +16,7 @@ async function getMatches(a,b,ids){ // a, b = day offsets from today
 const logo=t=>t.l?`<img class="lg" src="${esc(t.l)}" alt="" loading="lazy">`:'';
 function row(m){
  const live=m.state==='in',t=m.date.toLocaleString([],{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
- return `<div class="match"><span>${logo(m.h)}${esc(m.h.n)}</span><b>${m.state==='pre'?'vs':esc(m.h.s)+' : '+esc(m.a.s)}</b><span>${esc(m.a.n)}${logo(m.a)}</span><small class="${live?'live':''}">${live?'● LIVE · '+esc(m.det):m.state==='pre'?t:esc(m.det)+' · '+t}</small></div>`;
+ return `<div class="match"><span>${logo(m.h)}${esc(m.h.n)}</span><b>${m.state==='pre'?'vs':esc(m.h.s)+' : '+esc(m.a.s)}</b><span>${esc(m.a.n)}${logo(m.a)}</span><small class="${live?'live':''}">${live?'● LIVE · '+esc(m.det):m.state==='pre'?t:esc(m.det)+' · '+t}</small>${m.bc&&m.bc.length?`<small class="bc">📺 ${esc(m.bc.join(', '))}</small>`:''}</div>`;
 }
 async function loadScores(quiet){
  const box=$('#scores');

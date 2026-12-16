@@ -76,13 +76,13 @@ const bindList=(el,get,fn)=>{el.onclick=e=>{const b=e.target.closest('button[dat
 const toast=(m,ms=3000)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),ms)};
 
 /* ---------- Navigation & router ---------- */
-const NAV=[['home','🏠','Home'],['live','⚽','Live'],['news','📰','News'],['games','🎮','Games'],['stars','⭐','Stars'],['stories','📖','Stories'],['learn','🎓','Learn'],['music','🎵','Music'],['qr','📱','QR'],['about','ℹ️','About']];
+const NAV=[['home','🏠','Home'],['live','⚽','Live'],['watch','📺','Watch'],['news','📰','News'],['games','🎮','Games'],['stars','⭐','Stars'],['stories','📖','Stories'],['learn','🎓','Learn'],['music','🎵','Music'],['qr','📱','QR'],['about','ℹ️','About']];
 const BOTTOM=[['home','🏠','Home'],['live','⚽','Live'],['news','📰','News'],['games','🎮','Games'],['profile','👤','Profile']];
 const links=(a,f)=>a.map(([id,i,l])=>`<a href="#${id}" data-nav="${id}">${f(i,l)}</a>`).join('');
-$('#topnav').innerHTML=links(NAV.filter(x=>x[0]!=='learn'&&x[0]!=='music'),(i,l)=>i+' '+l);
+$('#topnav').innerHTML=links(NAV.filter(x=>!/^(learn|music|about)$/.test(x[0])),(i,l)=>i+' '+l);
 $('#drawer').innerHTML=links([...NAV,['profile','👤','Profile']],(i,l)=>i+' '+l);
 $('#bottomnav').innerHTML=links(BOTTOM,(i,l)=>`<b>${i}</b>${l}`);
-const MODS={home:'home',live:'live',news:'news',stories:'news',stars:'stars',penalty:'penalty',quiz:'quiz',keeper:'games',guess:'games',videogames:'consoles',music:'music',learn:'learn',qr:'qr',profile:'profile'};
+const MODS={home:'home',live:'live',watch:'watch',news:'news',stories:'news',stars:'stars',penalty:'penalty',quiz:'quiz',keeper:'games',guess:'games',videogames:'consoles',music:'music',learn:'learn',qr:'qr',profile:'profile'};
 const pages=$$('.page');
 const need=n=>loaded[n]||(loaded[n]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/js/'+n+'.js';s.onload=ok;s.onerror=()=>{delete loaded[n];no(new Error(n))};document.head.appendChild(s)}));
 const on=id=>{const e=document.getElementById(id);return !!e&&!e.hidden};
