@@ -1,4 +1,4 @@
 {
- "_help": "Add official or licensed streams here. type: youtube-channel (shows the channel's live stream while it is live; id starts with UC) or youtube-video (a live or recorded video id).",
+ "_help": "Licensed streams only. See README. kind: hls (src = .m3u8 URL), youtube-channel / youtube-video (id), iframe (src = https embed from your licensed provider). Add a match block to attach a stream to a fixture; entries without match appear as always-on channels.",
  "streams": []
 }

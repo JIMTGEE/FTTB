@@ -158,3 +158,8 @@ main{padding-top:18px}
 .wc h3{margin:.2em 0;font-size:1.05rem}.sc2{color:var(--gold);padding:0 6px;white-space:nowrap}
 a.chip{display:inline-block;color:#fff;text-decoration:none}a.chip:hover{border-color:var(--gold)}
 .match .bc{color:#8fd3a6}
+
+select{background:#090909;color:#fff;border:1px solid #666;border-radius:8px;padding:10px;max-width:100%;font:inherit}
+#calBar{align-items:center}#calBar input[type=date]{color-scheme:dark}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.vid video,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}

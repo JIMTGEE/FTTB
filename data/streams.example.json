@@ -1,0 +1,28 @@
+{
+ "streams": [
+  {
+   "name": "Arsenal v Chelsea",
+   "kind": "hls",
+   "src": "https://your-licensed-cdn.example/arsenal-chelsea/index.m3u8",
+   "match": {
+    "teams": [
+     "Arsenal",
+     "Chelsea"
+    ],
+    "league": "Premier League",
+    "from": "2026-12-20T14:00:00Z",
+    "to": "2026-12-20T17:30:00Z"
+   }
+  },
+  {
+   "name": "My club TV",
+   "kind": "youtube-channel",
+   "id": "UCxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "name": "Partner player",
+   "kind": "iframe",
+   "src": "https://player.your-licensed-provider.example/embed/abc123"
+  }
+ ]
+}

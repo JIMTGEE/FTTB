@@ -9,7 +9,12 @@ No build step, no backend. Deploy the folder as a **Static Site** (Render, Netli
 - After changing files, bump `V` in `sw.js` so phones fetch the update.
 - The service worker needs HTTPS (or localhost). To test locally: `python3 -m http.server 8000`.
 
-## Watch page (official streams only)
-FTTB does not link to unlicensed re-stream sites. Add streams you are allowed to show in `data/streams.json`:
-`{"streams":[{"name":"Broadcaster Live","type":"youtube-channel","id":"UCxxxxxxxxxxxxxxxxxxxxxx"}]}`
-(`youtube-channel` plays the channel while it is live; `youtube-video` takes a video id). The page also lists each match's broadcasters from ESPN's feed.
+## Watch page (licensed streams play inside FTTB)
+FTTB cannot create match video itself: someone must hold the rights and supply the feed. Once you have a licensed stream URL, add it to `data/streams.json` (see `data/streams.example.json`):
+- `kind: "hls"` plays a `.m3u8` URL in FTTB's own player (hls.js is bundled in `assets/js/vendor`, loaded only when needed).
+- `kind: "iframe"` / `"youtube-channel"` / `"youtube-video"` embed a provider's licensed player inside the page.
+- A `match` block (team names, optional league and time window) attaches the stream to the fixture, so a **Watch on FTTB** button appears on that match automatically.
+Notes: DRM-protected streams (Widevine/FairPlay) and streams that do not allow cross-origin playback will not work; the host must send CORS headers. For your own productions use a streaming service (for example Cloudflare Stream, Mux or AWS IVS) to get an HLS URL.
+
+## Competitions
+`data/leagues.json` lists every competition the Live page can query (ESPN slugs, grouped by region). Add or remove rows freely; unknown slugs are skipped.
